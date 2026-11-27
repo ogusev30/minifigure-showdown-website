@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Enchanted Chest</title>
+  <meta name="description" content="Upload a photo and turn into a Lego minifigure, a chibi character or a Rick and Morty hero.">
+  <meta name="theme-color" content="#120d0a">
+  <link rel="preload" href="fonts/garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="video/f001.webp" as="image">
+  <link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+  <!-- Giriş: şatonun aydınlık penceresinden odaya, odadan sandığın içine -->
+  <section class="intro" id="intro" aria-label="The Enchanted Chest">
+    <img class="layer" id="castle" src="img/castle.jpg" alt="" fetchpriority="high">
+    <canvas class="layer" id="film" aria-hidden="true"></canvas>
+    <div class="castle-light" id="castle-light"></div>
+    <div class="flash" id="flash"></div>
+    <div class="glow" id="glow"></div>
+    <div class="shade" id="shade"></div>
+    <div class="intro-name" id="intro-name">
+      <p class="intro-title">The Enchanted <span>Chest</span></p>
+      <p class="intro-desc">Step inside the castle and see yourself as a toy.</p>
+    </div>
+    <p class="intro-hint" id="intro-hint">
+      <span id="intro-hint-text">Scroll</span>
+      <svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1v16M2 12l5 5 5-5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </p>
+    <button class="skip" id="skip" type="button">Skip</button>
+    <div class="intro-progress" aria-hidden="true"><div id="intro-bar"></div></div>
+  </section>
+
+  <div id="site">
+  <main id="app">
+    <!-- Başlık: solda, büyük; masaüstünde yanda sabit durur -->
+    <header class="masthead">
+      <h1>The Enchanted <em>Chest</em></h1>
+      <p class="lede">Upload a photo and pick a style. Our custom-trained models will turn you into a Lego minifigure, a chibi character or a Rick and Morty hero.</p>
+      <p class="privacy">Your photo is deleted as soon as it is converted, and the result is deleted after 24 hours.</p>
+    </header>
+
+    <div class="flow">
+      <!-- 1. Form -->
+      <section id="form-card" class="card">
+        <span class="tape r" aria-hidden="true"></span>
+        <h2><span class="step">I</span> Choose your photo</h2>
+        <label class="upload" id="upload-label">
+          <span class="window">
+            <input type="file" id="photo" accept="image/*">
+            <img id="preview" alt="" hidden>
+            <span id="upload-text">
+              <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+              Tap to choose a photo
+            </span>
+          </span>
+        </label>
+        <p class="hint">Works best: one person, waist up, with a little space above the head.</p>
+
+        <h2><span class="step">II</span> Choose your style</h2>
+        <div class="styles" id="styles"></div>
+
+        <button id="go" class="big-btn" disabled>Turn me into a toy</button>
+        <p id="form-error" class="error" hidden></p>
+      </section>
+
+      <!-- 2. Bekleme: daktiloyla yazılmış iş emri -->
+      <section id="wait-card" class="ticket" hidden>
+        <span class="tape c" aria-hidden="true"></span>
+        <p class="ticket-head"><span>Work order</span><span>No. <b id="job-no">----</b></span></p>
+        <h2 id="wait-title">You're in the queue</h2>
+        <p id="wait-status" class="status">Waiting…</p>
+        <div class="bar" aria-hidden="true"><div id="bar-fill"></div></div>
+        <p id="wait-eta" class="eta"></p>
+        <p class="hint">The server makes one image at a time, and everyone shares the same queue. You can close this page: your result will be here when you come back.</p>
+      </section>
+
+      <!-- 3. Sonuç: Chibi'de iki versiyon gelir, ziyaretçi birini seçer -->
+      <section id="result-card" class="result-card" hidden>
+        <h2 class="label" id="result-title">Here's your toy self</h2>
+        <p id="pick-note" class="section-note" hidden>Two versions of the Chibi style, each trained on a different set of images. Tap the one you like best.</p>
+        <div id="picks" class="picks"></div>
+        <a id="download" class="big-btn" download="enchanted-chest.png">Download</a>
+        <button id="again" class="small-btn">Try another photo</button>
+      </section>
+
+      <!-- Hata -->
+      <section id="fail-card" class="card" hidden>
+        <h2>That didn't work</h2>
+        <p id="fail-text" class="error"></p>
+        <button id="retry" class="big-btn">Try again</button>
+      </section>
+
+      <!-- Nasıl çalışıyor: Elif'in kendi cümleleri -->
+      <section id="about" class="card about">
+        <h2>How does it work?</h2>
+        <p>A LoRA reduces the time and effort that large models need. With a LoRA, the changes needed for the result you want can be added much more easily.</p>
+        <ul class="counts">
+          <li><span>Lego minifigure</span> 43 images</li>
+          <li><span>Chibi, version 1</span> 34 images</li>
+          <li><span>Chibi, version 2</span> 28 images</li>
+          <li><span>Rick and Morty</span> 36 images</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>The Enchanted Chest, an Exposure AI Academy project.</p>
+  </footer>
+  </div>
+
+  <script src="app.js?v=11"></script>
+</body>
+</html>

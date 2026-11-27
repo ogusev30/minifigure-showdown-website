@@ -1,0 +1,5 @@
+# Sadece site/ ve kaynak/ depoya girer
+/*
+!/site/
+!/kaynak/
+!/.gitignore
